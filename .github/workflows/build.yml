@@ -1,6 +1,13 @@
-name: Build ZMK firmware
-on: [push, pull_request, workflow_dispatch]
+name: Build RMK firmware
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "**"
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    uses: rmk-rs/rmk/.github/workflows/user_build.yml@main
+    with:
+      keyboard_toml_path: "keyboard.toml"
+      vial_json_path: "vial.json"
